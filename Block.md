@@ -12,7 +12,7 @@ Block format and order when signing a block, transmitting it between nodes and h
 | signature | ✗ | ✓ | ✓ (bytea) | 64 bytes, the ec signature of the block, 32 bytes r followed by 32 bytes s. |
 
 ## Block hash/Signing:
-The block hash is calculated as the sha256 hash of the sha256 hash (yes, twice) of the prefix, version, block_id, previous_block_hash, processed_ts and transactions of the block. This is then signed using the secp256k1 curve.
+The block hash is created using double sha256 of the prefix, version, block_id, previous_block_hash, processed_ts and transactions of the block (concatenated in that order). This is then signed using the ECDSA Algorithm using the secp256k1 curve.
 
 ## Transmitting:
-When a block is transmitted the first 4 bytes indicate the total length of the remainder, which consists of the version, block_id, previous_block_hash, processed_ts, transactions and signature. No public key is transmitted as it will always be the same.
+When a block is transmitted the first 4 bytes indicate the total length of the remainder, which consists of the version, block_id, previous_block_hash, processed_ts, transactions and signature (concatenated in that order). No public key is transmitted as it will always be the same.
