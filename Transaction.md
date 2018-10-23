@@ -8,12 +8,12 @@ Transaction format and order when signing a transaction, transmitting it between
 | transaction_id | ✓ | ✓ | ✓ (bytea) | 16 bytes. Unique id, used to identify the transaction and protect against replay attacks.
 | contract_hash | ✓ | ✓ | ✓ (bytea) | 32 bytes indication what contract this transaction uses.
 | valid_till | ✓ | ✓ | ✓ (bigint) | 8 bytes little endian unsigned int, till when a transaction is valid, so you know when you can do a new one if the old one isn't added to the blockchain. 0=valid forever. |
-| payload | ✓ | ✓ | ✓ (json) | variable length. The payload to call the contract with.
+| payload | ✓ | ✓ | ✓ (json) | variable length UTF8 string. The payload to call the contract with.
 | signature | ✗ | ✓ | ✓ (bytea) | 64 bytes, the ec signature of the transaction, 32 bytes r followed by 32 bytes s. |
 | public_key | ✗ | ✓ | ✓ | 33 bytes. A compressed ec public key. |
 
 ## Signing:
-When a transaction is signed the sha256 hash of the sha256 hash (yes, twice) of the prefix, version, transaction_id, contract_hash, valid_till and payload is signed using the secp256k1 curve.
+Transactions are signed using ECDSA Algorithm, using the secp256k1 curve and double sha256 as hashing method. The data that is signed is the prefix, version, transaction_id, contract_hash, valid_till and payload (concatenated in that order).
 
 ## Transmitting:
-When a transaction is transmitted the first 4 bytes indicate the total length of the remainder, which consists of the version, transaction_id, contract_hash, valid_till, payload, signature and public_key.
+When a transaction is transmitted the first 4 bytes indicate the total length of the remainder, which consists of the version, transaction_id, contract_hash, valid_till, payload, signature and public_key (concatenated in that order).
