@@ -14,7 +14,7 @@ Methods of PrivateKey:
 * static **generate**(): PrivateKey: Generate a new random private key.
 * static generateNonRandom(data: Buffer, salt: Buffer): PrivateKey
 * static **fromWIF**(string): PrivateKey: Reconstruct a private key from a human usable format.
-* static isValidWIF(): boolean
+* static isValidWIF(string): boolean
 * **toWIF**(): string: Get a human usable formatted private key.
 * **sign**(buffer): buffer: Sign a piece of data, returning the signature.
 
